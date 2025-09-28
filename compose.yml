@@ -1,0 +1,18 @@
+  services:
+    dbmate:
+      container_name: supabase-dbmgr
+      image: amacneil/dbmate
+      # depends_on:
+      #   db:
+      #     condition: service_healthy
+      working_dir: /dbmate
+      volumes:
+        - ./dbmate:/dbmate:rw
+      environment:
+        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        POSTGRES_PORT: ${POSTGRES_PORT}
+        POSTGRES_DB: ${POSTGRES_DB}
+        DATABASE_URL: postgres://supabase_admin.xplit:${POSTGRES_PASSWORD}@supavisor:${POOLER_PROXY_PORT_TRANSACTION}/${POSTGRES_DB}?sslmode=disable
+      depends_on:
+        supavisor:
+          condition: service_healthy

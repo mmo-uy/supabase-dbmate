@@ -6,7 +6,8 @@ This guide provides steps to integrate the `dbmate` service into a self-hosted S
 ## Prerequisites
 
 -   A self-hosted Supabase installation with Docker Compose.
--   Environment variables (`POSTGRES_PASSWORD`, `POSTGRES_PORT`, `POSTGRES_DB`, `POOLER_TENANT_ID`, `POOLER_PROXY_PORT_TRANSACTION`) configured in your `.env` file.
+-   Environment variables (`POSTGRES_PASSWORD`, `POSTGRES_PORT`, `POSTGRES_DB`, `POOLER_TENANT_ID`)
+    configured in your `.env` file.
 -   The `supavisor` service running and healthy.
 
 ## Step 1: Add Dbmate Service to `docker-compose.yml`
@@ -25,7 +26,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_PORT: ${POSTGRES_PORT}
       POSTGRES_DB: ${POSTGRES_DB}
-      DATABASE_URL: postgres://supabase_admin.${POOLER_TENANT_ID}:${POSTGRES_PASSWORD}@supavisor:${POOLER_PROXY_PORT_TRANSACTION}/${POSTGRES_DB}?sslmode=disable
+      DATABASE_URL: postgres://supabase_admin.${POOLER_TENANT_ID}:${POSTGRES_PASSWORD}@supavisor:6543/${POSTGRES_DB}?sslmode=disable
     depends_on:
       supavisor:
         condition: service_healthy
